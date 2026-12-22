@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name | Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      color: #303858;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      background: #f0eeeb;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .intro {
+      flex: 1;
+      padding: 50px 0;
+    }
+
+    .hello {
+      font-size: clamp(45px, 6vw, 70px);
+      color: #e74732;
+      font-weight: 400;
+      margin-bottom: 25px;
+    }
+
+    .name {
+      color: #303858;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .tagline {
+      color: #e74732;
+      font-size: clamp(22px, 3vw, 32px);
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+
+    .description {
+      font-size: 20px;
+      letter-spacing: 2px;
+      max-width: 480px;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #303858;
+      color: white;
+      padding: 16px 35px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 17px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #e74732;
+      transform: translateY(-3px);
+    }
+
+    .photo {
+      flex: 1;
+      align-self: flex-end;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo img {
+      width: 100%;
+      max-width: 460px;
+      max-height: 75vh;
+      object-fit: contain;
+      object-position: bottom;
+      display: block;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 65px 0;
+      scroll-margin-top: 15px;
+    }
+
+    .hero {
+      padding: 0;
+    }
+
+    .section-title {
+      font-size: 30px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #151515;
+      margin-bottom: 30px;
+    }
+
+    /* SKILLS */
+
+    .skills-section {
+      background: #f8f8f8;
+    }
+
+    .skills {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 35px;
+    }
+
+    .skill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100px;
+      transition: transform 0.25s;
+    }
+
+    .skill:hover {
+      transform: translateY(-8px);
+    }
+
+    .skill img,
+    .skill svg {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+    }
+
+    .skill span {
+      font-weight: bold;
+      color: #303858;
+    }
+
+    /* PROJECTS */
+
+    .projects-section {
+      background: #f0eeeb;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px #0000000d;
+      transition: transform 0.25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-info {
+      padding: 24px;
+    }
+
+    .project-info h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .project-info p {
+      color: #555;
+      margin-bottom: 18px;
+    }
+
+    .project-link {
+      color: #d63e2b;
+      font-weight: bold;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* DIGITAL CREATION */
+
+    .creation-section {
+      background: #f8f8f8;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .feature {
+      background: #f0eeeb;
+      padding: 28px;
+      border-radius: 10px;
+      border-left: 5px solid #e74732;
+    }
+
+    .feature h3 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: #555;
+    }
+
+    /* CONTACT FOOTER */
+
+    footer {
+      background: #1c1d1e;
+      color: #e5e5e5;
+      padding: 45px 0 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 25px;
+      padding-bottom: 35px;
+    }
+
+    footer h2 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    footer a {
+      color: #38bdf8;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .copyright {
+      background: #141516;
+      padding: 15px 0;
+      color: #ccc;
+      font-size: 15px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .intro {
+        padding: 45px 0 0;
+      }
+
+      .description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .photo {
+        align-self: center;
+      }
+
+      .photo img {
+        max-width: 280px;
+        max-height: 360px;
+      }
+
+      .project-grid,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills {
+        gap: 20px;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PHOTO AND INTRODUCTION -->
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+
+      <div class="intro">
+        <h1 class="hello">hello! ✌️</h1>
+
+        <p class="name">this is jignasha tank</p>
+
+        <p class="tagline">
+          i love exploring new opportunities
+        </p>
+
+        <p class="description">
+          I'm a passionate student and a programmer
+          interested in software development, digital creation
+          and building modern websites.
+        </p>
+
+        <a class="btn" href="#contact">
+          contact information
+        </a>
+      </div>
+
+      <div class="photo">
+        <img src="image3.jpeg" alt="My profile photo">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+
+  <section class="skills-section" id="skills">
+    <div class="container">
+
+      <h2 class="section-title">My Skills</h2>
+
+      <div class="skills">
+
+        <div class="skill">
+          <img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+            alt="HTML logo">
+          <span>HTML</span>
+        </div>
+
+        <div class="skill">
+          <img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+            alt="Java logo">
+          <span>Java</span>
+        </div>
+
+        <div class="skill">
+          <svg viewBox="0 0 80 80"
+               xmlns="http://www.w3.org/2000/svg"
+               role="img" aria-label="Data structures icon">
+            <g stroke="#6750a4" stroke-width="4">
+              <line x1="40" y1="15" x2="18" y2="42"/>
+              <line x1="40" y1="15" x2="62" y2="42"/>
+              <line x1="18" y1="42" x2="8" y2="66"/>
+              <line x1="18" y1="42" x2="30" y2="66"/>
+            </g>
+            <g fill="#6750a4">
+              <circle cx="40" cy="15" r="9"/>
+              <circle cx="18" cy="42" r="9"/>
+              <circle cx="62" cy="42" r="9"/>
+              <circle cx="8" cy="66" r="7"/>
+              <circle cx="30" cy="66" r="7"/>
+            </g>
+          </svg>
+          <span>DSA</span>
+        </div>
+
+        <div class="skill">
+          <img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg"
+            alt="MySQL logo">
+          <span>SQL</span>
+        </div>
+
+        <div class="skill">
+          <img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg"
+            alt="PHP logo">
+          <span>PHP</span>
+        </div>
+
+        <div class="skill">
+          <img
+            src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+            alt="GitHub logo">
+          <span>GitHub</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section class="projects-section" id="projects">
+    <div class="container">
+
+      <h2 class="section-title">My website projects</h2>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <img src="document1.PNG"
+               alt="First project preview">
+
+          <div class="project-info">
+            <h3>roadmap of career field</h3>
+
+            <p>
+              this website contains roadmap for AI/ML project ideas and semester wise concepts for specific role.
+            </p>
+
+            <a class="project-link"
+               href="https://get-document.vercel.app/"
+               target="_blank" rel="noopener noreferrer">
+              View Project ↗
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <img src="trip1.PNG"
+               alt="Second project preview">
+
+          <div class="project-info">
+            <h3>travel booking website</h3>
+
+            <p>
+              you can travel and enjoy the most famous places of ahemedabad.and can also find basic information of a place such as closing time best season ot visit.
+            </p>
+
+            <a class="project-link"
+               href="https://ahemdabad-trip-planner.vercel.app/"
+               target="_blank" rel="noopener noreferrer">
+              View Project ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DIGITAL CREATION -->
+
+  <section class="creation-section" id="creation">
+    <div class="container">
+
+      <h2 class="section-title">Digital Creation project</h2>
+	  <div class="project-grid">
+
+        <article class="project-card">
+          <img src="dataforjob.PNG"
+               alt="First project preview">
+
+          <div class="project-info">
+            <h3>data of institutes</h3>
+
+            <p>
+              this is the google sheets data exaple of institutes and status for follow up.
+            </p>
+
+            <a class="project-link"
+               href="https://docs.google.com/spreadsheets/d/12mNs7EMx5YJD3hvoEEjvmhmOlRx3cLfo/edit?gid=2050883671#gid=2050883671"
+               target="_blank" rel="noopener noreferrer">
+              View Project ↗
+            </a>
+          </div>
+        </article>
+<article class="project-card">
+          <img src="gidital.PNG"
+               alt="Second project preview">
+
+          <div class="project-info">
+            <h3>digital creation job role templete</h3>
+
+            <p>
+              you can see the discription of entire digital creation and itstitution business development skills.
+            </p>
+
+            <a class="project-link"
+               href="https://drive.google.com/file/d/150jqOVeAOOEvoL6EZ2tZHD_kWv1Bpge6/view"
+               target="_blank" rel="noopener noreferrer">
+              View Project ↗
+            </a>
+          </div>
+        </article>
+
+      
+  </section>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FOOTER -->
+
+  <footer id="contact">
+    <div class="container footer-content">
+
+      <div>
+        <h2>Contact Me</h2>
+
+        <div class="social-links">
+
+          <p>
+            Email:
+            <a href="mailto:tankjigyasha@gmail.com">
+              tankjigyasah@gmail.com
+            </a>
+          </p>
+
+          <p>
+            GitHub:
+            <a href="https://github.com/tankjigyasha-lang"
+               target="_blank" rel="noopener noreferrer">
+              tankjigyasha-lang
+            </a>
+          </p>
+
+          <p>
+            LinkedIn:
+            <a href="https://linkedin.com/in/jigyasha-tank-230201389"
+               target="_blank" rel="noopener noreferrer">
+              tank jignasha
+            </a>
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
